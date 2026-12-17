@@ -151,12 +151,15 @@ Intra-dataset fairness audit on FakeAVCeleb. FPR and FNR are reported per demogr
 
 ## 6. Qualitative visualizations
 
-The full version included a qualitative figure (facial and audio channels for real vs fake PolyGlotFake samples) and a short section describing it. The figure itself cannot be reproduced as text; its content and the observations drawn from it are summarized below.
+The full version included a qualitative figure (facial and audio channels for real vs fake PolyGlotFake samples) and a short section describing it. The figure is shown below; its content and the observations drawn from it are summarized below.
 
 Each visual result showed, for a representative clip: (i) facial region extraction from selected video frames, (ii) explicit isolation of the **eye** and **lip** regions, and (iii) the corresponding audio **Mel-spectrogram** — i.e., the intermediate stages the model actually consumes.
 
 - **Fake example:** the lip contour is inconsistent with the spoken sound, the eye region shows irregular blinking, and the spectrogram exhibits smeared formant transitions typical of synthesis.
+<img width="610" height="396" alt="Facial Extraction Fake" src="https://github.com/user-attachments/assets/430803ed-6c1c-4253-bde5-3ab8363beee5" />
+  
 - **Real example:** coherent articulation and aligned audio-visual onsets.
+<img width="590" height="390" alt="Facial Extraction Real" src="https://github.com/user-attachments/assets/57807123-2d0a-429b-8f36-f2c7cc551dca" />
 
 **Why it matters.** The visualization is the interpretability evidence for the architecture: it shows the eye/lip region encoders and the audio branch are attending to the physiologically meaningful cues (blink dynamics, lip-sound alignment, formant continuity) that the cross-modal consistency and synchronization scores are designed to quantify.
 
